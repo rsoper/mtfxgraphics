@@ -1,0 +1,85 @@
+/* ==========================================================================
+   MTFX Graphics — design tokens
+   Values come from DESIGN.md. Edit these first when the brand evolves.
+   ========================================================================== */
+
+/* Self-hosted fonts (latin subsets, SIL Open Font License — see static/fonts/) */
+@font-face {
+  font-family: "Oswald";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/oswald-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+
+  /* Brand */
+  --brand-blue: #0026b8;
+  --brand-red: #dc141e;
+
+  /* Light scheme */
+  --primary: #00177f;
+  --on-primary: #ffffff;
+  --primary-container: #0026b8;
+  --on-primary-container: #ffffff;
+  --secondary: #bb0013;
+  --on-secondary: #ffffff;
+  --secondary-container: #e51d23;
+  --on-secondary-container: #ffffff;
+  --tertiary: #560800;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+
+  --background: #fbf8ff;
+  --surface: #fbf8ff;
+  --surface-dim: #dad9e4;
+  --surface-lowest: #ffffff;
+  --surface-low: #f4f2fe;
+  --surface-container: #eeecf8;
+  --surface-high: #e8e7f3;
+  --surface-highest: #e3e1ed;
+  --on-surface: #1a1b23;
+  --on-surface-variant: #444654;
+  --outline: #757686;
+  --outline-variant: #c5c5d7;
+  --inverse-surface: #2f3039;
+  --inverse-on-surface: #f1effb;
+
+  /* Type */
+  --font-display: "Oswald", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --motion-state: 100ms ease-out;
+  --motion-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --container-max: 80rem;
+  --page-margin: 1.5rem;
+  --section-gap: 3rem;
+  --border-width: 2px;
+}

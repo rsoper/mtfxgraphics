@@ -1,0 +1,43 @@
+{{- /* Optimised, responsive WebP image rendered from assets/.
+  Usage:
+  {{ partial "responsive-image.html" (dict
+      "path" "images/hero-bay.jpg"
+      "alt" "Description"
+      "class" "featured__img"
+      "sizes" "(min-width: 1024px) 900px, 100vw"
+      "widths" (slice 640 960 1376)
+      "loading" "eager"
+      "fetchpriority" "high"
+  ) }}
+*/ -}}
+{{- $img := resources.Get .path -}}
+{{- if not $img -}}
+  {{- errorf "responsive-image: could not find asset %q" .path -}}
+{{- end -}}
+{{- $widths := .widths | default (slice 480 800 1200) -}}
+{{- $srcset := slice -}}
+{{- $fallback := "" -}}
+{{- range $widths -}}
+  {{- if le . $img.Width -}}
+    {{- $variant := $img.Resize (printf "%dx webp q80" .) -}}
+    {{- $srcset = $srcset | append (printf "%s %dw" $variant.RelPermalink $variant.Width) -}}
+  {{- end -}}
+{{- end -}}
+{{- $full := $img.Resize (printf "%dx webp q80" $img.Width) -}}
+{{- $fullEntry := printf "%s %dw" $full.RelPermalink $full.Width -}}
+{{- if not (in $srcset $fullEntry) -}}
+  {{- $srcset = $srcset | append $fullEntry -}}
+{{- end -}}
+{{- $fallback = $full -}}
+<img
+  src="{{ $fallback.RelPermalink }}"
+  srcset="{{ delimit $srcset ", " }}"
+  sizes="{{ .sizes | default "100vw" }}"
+  width="{{ $fallback.Width }}"
+  height="{{ $fallback.Height }}"
+  alt="{{ .alt }}"
+  class="{{ .class }}"
+  loading="{{ .loading | default "lazy" }}"
+  decoding="async"
+  {{- with .fetchpriority }} fetchpriority="{{ . }}"{{ end -}}
+>

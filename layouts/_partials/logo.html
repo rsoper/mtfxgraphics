@@ -1,0 +1,13 @@
+{{- $logo := resources.Get "images/mtfx-logo.png" -}}
+{{- if not $logo -}}
+  {{- errorf "logo.html: could not find assets/images/mtfx-logo.png" -}}
+{{- end -}}
+<img
+  src="{{ $logo.RelPermalink }}"
+  width="{{ $logo.Width }}"
+  height="{{ $logo.Height }}"
+  alt="{{ .alt | default "MTFX Graphics" }}"
+  class="{{ .class }}"
+  loading="{{ .loading | default "eager" }}"
+  decoding="async"
+>

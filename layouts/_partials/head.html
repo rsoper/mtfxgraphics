@@ -1,0 +1,59 @@
+{{- $title := printf "%s — Race Wraps, Fleet Graphics, Apparel & Stickers" site.Title -}}
+{{- if eq .Kind "404" -}}
+  {{- $title = printf "Page not found | %s" site.Title -}}
+{{- else if not .IsHome -}}
+  {{- $title = printf "%s | %s" .Title site.Title -}}
+{{- end -}}
+{{- $desc := or .Description site.Params.description -}}
+{{- $ogImage := (resources.Get "images/hero-bay.jpg").Fill "1200x630 Center jpg q82" -}}
+{{- $styles := slice (resources.Get "css/tokens.css") (resources.Get "css/base.css") (resources.Get "css/components.css") (resources.Get "css/sections.css") | resources.Concat "css/mtfx.css" | minify | fingerprint -}}
+{{- $script := resources.Get "js/main.js" | minify | fingerprint -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta name="theme-color" content="#00177f">
+
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+
+{{- /* Fonts: only the latin subsets are self-hosted; see static/fonts/ for licenses. */}}
+<link rel="preload" href="{{ "fonts/oswald-700-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/dm-sans-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+
+{{- $ogTitle := printf "%s — Track-Ready Liveries. Fleet-Grade Vinyl. Merch That Holds Up." site.Title -}}
+{{- if eq .Kind "404" -}}
+  {{- $ogTitle = printf "Page not found | %s" site.Title -}}
+{{- else if not .IsHome -}}
+  {{- $ogTitle = printf "%s | %s" .Title site.Title -}}
+{{- end -}}
+<meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $ogTitle }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $ogImage.Permalink }}">
+<meta property="og:image:width" content="{{ $ogImage.Width }}">
+<meta property="og:image:height" content="{{ $ogImage.Height }}">
+<meta property="og:image:alt" content="Custom race car livery installed inside the MTFX Graphics shop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $ogTitle }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $ogImage.Permalink }}">
+
+{{- if .IsHome }}
+{{- $logo := resources.Get "images/mtfx-logo.png" }}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "@type" "Organization"
+  "name" site.Title
+  "url" site.BaseURL
+  "logo" $logo.Permalink
+  "description" $desc
+-}}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+{{- end }}
+
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>

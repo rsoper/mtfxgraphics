@@ -1,0 +1,20 @@
+baseURL: "https://mtfxgraphics.com/"
+locale: "en-us"
+title: "MTFX Graphics"
+enableRobotsTXT: true
+
+# Single-page site for now: disable taxonomy and RSS outputs we don't use.
+disableKinds:
+  - taxonomy
+  - term
+  - RSS
+
+params:
+  description: "MTFX Graphics designs, prints, and installs race car vinyl wraps, commercial fleet graphics, custom t-shirts and hats, and UV-laminated die-cut stickers."
+  # Set this to a Formspree / Web3Forms endpoint URL to turn on the contact form.
+  # Leave empty to show an "online messaging isn't connected yet" notice.
+  formEndpoint: ""
+  business:
+    tagline: "Race Car Wraps · Commercial Fleet Graphics · Custom Tees, Hats & Stickers"
+    hours: "Mon–Fri 8:00 AM – 5:30 PM"
+    credentials: "3M & Avery Certified"

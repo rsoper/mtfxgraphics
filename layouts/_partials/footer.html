@@ -1,0 +1,13 @@
+{{- $business := site.Params.business -}}
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      {{ partial "logo.html" (dict "class" "site-footer__logo" "alt" "MTFX Graphics" "loading" "lazy") }}
+      <p class="t-body-md site-footer__tagline">{{ $business.tagline }}</p>
+    </div>
+    <div class="site-footer__meta t-label-sm">
+      <span>{{ $business.hours }}</span>
+      <span>{{ $business.credentials }}</span>
+    </div>
+  </div>
+</footer>

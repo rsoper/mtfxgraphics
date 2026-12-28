@@ -1,0 +1,17 @@
+# Placeholder destinations from the design draft — replace with the shop's real
+# profiles/pages, or delete entries to remove them from the sidebar.
+- label: "Instagram Builds"
+  icon: "camera"
+  url: "https://instagram.com"
+
+- label: "Facebook Page"
+  icon: "share"
+  url: "https://facebook.com"
+
+- label: "3M & Avery Swatches"
+  icon: "palette"
+  url: "https://www.3m.com"
+
+- label: "Blank Apparel Catalog"
+  icon: "shirt"
+  url: "https://www.sanmar.com"
