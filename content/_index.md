@@ -34,7 +34,11 @@ contact:
   badge: "Person-to-Person"
   submit_label: "Send Message"
   helper: "No finished artwork or exact specs needed — we'll talk through the details together."
-  note: "Prefer to call or text? Mention the best time to reach you above."
+  note: "Prefer to call or text? Use the details above, or mention the best time to reach you in your message."
+  direct_title: "Prefer to talk directly?"
+  phone_label: "Call or text"
+  email_label: "Email the shop"
+  email_note: "Send project details, photos, or artwork."
 
 sidebar:
   capabilities:

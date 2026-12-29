@@ -64,10 +64,8 @@ params:
 ### Placeholders to replace before launch
 
 - [ ] Contact form endpoint (destination inbox)
-- [ ] Real phone/email/address and business hours (footer currently shows
-      placeholder hours and no direct contact details)
 - [ ] Real Instagram/Facebook/swatch/apparel URLs in `data/external_links.yaml`
-      (currently generic `instagram.com`, `facebook.com`, etc.)
+      (currently generic `instagram.com`, etc.)
 - [ ] Real portfolio images and project copy
 - [ ] Verify the "3M & Avery Certified" credential before publishing
 - [ ] Vector logo / favicon polish

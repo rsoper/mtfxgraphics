@@ -16,5 +16,9 @@ params:
   formEndpoint: ""
   business:
     tagline: "Race Car Wraps · Commercial Fleet Graphics · Custom Tees, Hats & Stickers"
-    hours: "Mon–Fri 8:00 AM – 5:30 PM"
+    # Shown as tap-to-call / mail-to tiles in the "Get in Touch" card.
+    # Replace with the real business details; set either to "" to hide that tile.
+    phone: "(916) 289-1642"
+    email: "marc@mtfxgraphics.com"
+    hours: ""
     credentials: "3M & Avery Certified"

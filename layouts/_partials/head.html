@@ -53,6 +53,8 @@
   "logo" $logo.Permalink
   "description" $desc
 -}}
+{{- with site.Params.business.phone }}{{ $schema = merge $schema (dict "telephone" .) }}{{ end }}
+{{- with site.Params.business.email }}{{ $schema = merge $schema (dict "email" .) }}{{ end }}
 <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
 {{- end }}
 

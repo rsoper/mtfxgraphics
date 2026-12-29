@@ -128,6 +128,40 @@
             </span>
           </div>
 
+          {{- $business := site.Params.business -}}
+          {{- $phone := strings.TrimSpace ($business.phone | default "") -}}
+          {{- $email := strings.TrimSpace ($business.email | default "") -}}
+          {{- if or $phone $email }}
+          <div class="contact-direct">
+            <p class="t-label-sm contact-direct__label">{{ $contact.direct_title }}</p>
+            <div class="contact-direct__grid">
+              {{ with $phone }}
+              {{- $tel := replaceRE "[^0-9+]" "" . -}}
+              <a class="direct-card" href="tel:{{ $tel }}">
+                <span class="direct-card__icon">{{ partial "icon.html" "phone" }}</span>
+                <span class="direct-card__body">
+                  <span class="t-label-sm direct-card__kicker">{{ $contact.phone_label }}</span>
+                  <span class="t-title-lg direct-card__value">{{ . }}</span>
+                  <span class="t-body-md direct-card__note">{{ $business.hours }}</span>
+                </span>
+                {{ partial "icon.html" "arrow-right" }}
+              </a>
+              {{ end }}
+              {{ with $email }}
+              <a class="direct-card" href="mailto:{{ . }}">
+                <span class="direct-card__icon">{{ partial "icon.html" "mail" }}</span>
+                <span class="direct-card__body">
+                  <span class="t-label-sm direct-card__kicker">{{ $contact.email_label }}</span>
+                  <span class="t-title-lg direct-card__value">{{ . }}</span>
+                  <span class="t-body-md direct-card__note">{{ $contact.email_note }}</span>
+                </span>
+                {{ partial "icon.html" "arrow-right" }}
+              </a>
+              {{ end }}
+            </div>
+          </div>
+          {{- end }}
+
           <form
             id="contact-form"
             class="contact-form"
