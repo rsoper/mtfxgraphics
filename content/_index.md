@@ -15,9 +15,9 @@ hero:
   note: "Every job starts with a real conversation."
   featured:
     image: "images/hero-bay.jpg"
-    alt: "Custom electric blue, racing red, and matte black geometric vinyl wrap installed on a race car inside the MTFX Graphics bay"
-    title: "Featured Bay Build: #47 Pro Late Model Full Livery"
-    spec: "3M IJ180mC · Gloss Overlaminate · 4-Day Turnaround"
+    alt: "Custom racing red, and matte black vinyl wrap installed on a race car."
+    title: "Featured Bay Build: #05 Chevrolet Stock Car"
+    spec: "ARCA Menards Series"
 
 builds:
   title: "Previous Jobs"
